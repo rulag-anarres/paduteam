@@ -1,0 +1,234 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Patrick Martin</title><style>
+:root { color-scheme: light dark;
+  --surface: #ffffff; --surface-2: #f6f6f6; --text: #191919; --text-2: #666666; --line: #e7e7e7;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
+  --s0: #9a9a9a; --warn: #fbb315; --link: #1a5fb4; --pos: #257de0; --neg: #ec4647; --neg2: #f6b1b1; --mid: #dcdcdc; }
+@media (prefers-color-scheme: dark) { :root {
+  --surface: #191919; --surface-2: #232323; --text: #efefef; --text-2: #9c9c9c; --line: #303030;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
+  --s0: #777777; --link: #7ab3f5; --pos: #338ced; --neg: #eb6263; --neg2: #8f4a4b; --mid: #4a4a4a; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 80px; }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+h1 { font-size: 22px; line-height: 1.3; margin: 0 0 6px; } h2 { font-size: 17px; margin: 36px 0 12px; }
+.meta, .small { color: var(--text-2); font-size: 13px; }
+nav { position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--line); padding: 8px 0; margin: 14px 0 0; z-index: 2; font-size: 13px; }
+nav a { margin-right: 16px; padding: 4px 0; }
+.js nav a { color: var(--text-2); border-bottom: 2px solid transparent; }
+.js nav a.on { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }
+.js .tab { display: none; } .js .tab.on { display: block; } .js .tab > h2:first-child { display: none; }
+.js .tab { padding-top: 18px; } .intro { color: var(--text-2); font-size: 13.5px; max-width: 78ch; margin: 0 0 16px; } :target { scroll-margin-top: 48px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th { text-align: left; font-weight: 600; color: var(--text-2); font-size: 12px; }
+th, td { padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
+.seg { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 0 0 14px; }
+.seg h3 { font-size: 15px; margin: 0; display: inline; }
+.fn { display: inline-block; font-size: 11.5px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 10px; color: var(--text-2); margin: 0 8px; }
+.bar { display: flex; gap: 2px; height: 8px; margin: 10px 0 6px; }
+.bar span { display: block; height: 8px; border-radius: 4px; min-width: 2px; }
+.who { font-size: 13px; color: var(--text-2); } .who span { margin-right: 14px; white-space: nowrap; }
+.claims { list-style: none; padding: 0; margin: 12px 0 0; }
+.claims > li { padding: 7px 0; border-top: 1px solid var(--line); }
+.t { font-variant-numeric: tabular-nums; font-size: 12.5px; margin-right: 8px; }
+.sp { font-weight: 600; margin-right: 6px; }
+details { margin-top: 4px; } summary { cursor: pointer; color: var(--text-2); font-size: 12.5px; }
+.detail { background: var(--surface-2); border-radius: 6px; padding: 8px 12px; margin-top: 6px; font-size: 13.5px; }
+.detail p { margin: 4px 0; } .k { color: var(--text-2); font-size: 12px; margin-right: 6px; }
+blockquote { margin: 6px 0; padding-left: 10px; border-left: 3px solid var(--line); font-style: italic; }
+.chips { margin-top: 10px; font-size: 12.5px; } .chip { display: inline-block; border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; margin: 0 6px 4px 0; color: var(--text); }
+.warn { font-size: 12.5px; margin-top: 4px; } .warn b { color: var(--text); }
+.warn::before { content: "\26A0"; color: var(--warn); margin-right: 6px; }
+.tr p { margin: 3px 0; } .tr .t { color: var(--text-2); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+.top { display: flex; gap: 22px; border-bottom: 1px solid var(--line); margin: 0 0 14px; font-size: 15px; }
+.top a { color: var(--text-2); padding: 0 0 8px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.top a.on { color: var(--text); font-weight: 600; border-bottom-color: var(--text); } .top a:hover { text-decoration: none; color: var(--text); }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 0 0 14px; } .card h3 { font-size: 15.5px; margin: 0 0 2px; }
+.chart { margin: 4px 0 10px; } .hrow { display: grid; grid-template-columns: 110px 1fr 130px; gap: 12px; align-items: center; padding: 7px 0; }
+.hname { font-weight: 600; white-space: nowrap; } .hval { font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; } .hval b { color: var(--text); font-size: 15px; }
+.htrack { display: block; } .hbar { display: block; height: 14px; border-radius: 0 4px 4px 0; min-width: 2px; }
+.units { display: flex; flex-wrap: wrap; gap: 4px; } .u { width: 14px; height: 14px; border-radius: 50%; border: 2px solid; box-sizing: border-box; opacity: .45; }
+.u.on { border: 0; opacity: 1; } .u:hover { outline: 2px solid var(--text); outline-offset: 1px; } .units.axis { justify-content: space-between; color: var(--text-2); }
+.legend { font-size: 13px; color: var(--text-2); margin: 0 0 12px; } .legend span { margin-right: 16px; } .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.verdict { margin: 6px 0 0; font-size: 14px; } .verdict span { margin-right: 22px; white-space: nowrap; }
+.bar.mood { height: 12px; margin: 0 0 6px; } .bar.mood span { height: 12px; border-radius: 6px; }
+.dv { display: grid; grid-template-columns: 220px 1fr 1fr 260px; align-items: center; padding: 5px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.dv.head { border: 0; margin-top: 14px; color: var(--text-2); padding-bottom: 2px; } .dv.head .dvl { text-align: right; padding-right: 8px; } .dv.head .dvr { padding-left: 8px; }
+.dvn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 10px; font-size: 13px; }
+.dvl, .dvr { display: flex; height: 22px; align-items: center; } .dvl { justify-content: flex-end; border-right: 1px solid var(--text-2); padding-right: 1px; } .dvr { padding-left: 1px; }
+.dvl i, .dvr i { display: block; height: 12px; } .dvl { gap: 2px; } .dvl i { background: var(--neg); border-radius: 4px 0 0 4px; } .dvl i.soft { background: var(--neg2); border-radius: 0; } .dvl i.soft:first-child { border-radius: 4px 0 0 4px; } .dvr i { background: var(--pos); border-radius: 0 4px 4px 0; }
+.dvt { color: var(--text-2); font-size: 12.5px; padding-left: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+h3.sub { font-size: 13.5px; font-weight: 600; color: var(--text-2); margin: 16px 0 0; }
+.hrow.wide { grid-template-columns: 110px 1fr 200px; } .hrow.wide .bar { align-self: center; }
+.dp { display: grid; grid-template-columns: 220px 1fr 250px; align-items: center; padding: 6px 0 2px; border-top: 1px solid var(--line); font-size: 13.5px; }
+.dp.head { border: 0; color: var(--text-2); } .dp.head .dpt { display: flex; justify-content: space-between; height: auto; background: none; }
+.dpt { position: relative; height: 22px; margin: 0 8px; background: linear-gradient(var(--line), var(--line)) center / 100% 2px no-repeat; }
+.dpt i { position: absolute; top: 4px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 2px solid var(--surface); box-sizing: border-box; }
+.dpd { margin: 0 0 8px 220px; }
+.dpd details.sub { margin: 4px 0 4px 16px; } .dpd details.sub summary { cursor: pointer; color: var(--text-2); }
+#ranking .dv { grid-template-columns: 230px 1fr 1fr 340px; }
+.hrow.ent { grid-template-columns: 250px 1fr 190px; padding: 5px 0; }
+.hrow.vid { grid-template-columns: 380px 1fr 70px; padding: 3px 0; } .hrow.vid .bar.mood { height: 10px; } .hrow.vid .bar.mood span { height: 10px; border-radius: 3px; }
+.hrow.vid.own { grid-template-columns: 380px 1fr 100px; padding: 5px 0; }
+.mg { margin: 6px 0; } .mgr { display: grid; grid-template-columns: 220px 1fr 190px; gap: 12px; align-items: center; padding: 2px 0; }
+.mg { overflow-x: auto; } .mgr { min-width: max-content; }
+.mgc { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(16px, 1fr); gap: 2px; text-align: center; } .mg.wide .mgc { grid-auto-columns: minmax(30px, 1fr); } .mg.wide .mgr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); align-self: stretch; display: flex; align-items: center; }
+.mgr.small > span:first-child { align-self: end; padding-bottom: 4px; font-size: 11px; }
+.mgr.small .mgc span { line-height: 1.3; padding-bottom: 4px; white-space: nowrap; font-size: 11px; overflow: hidden; } .mgr.small .mgc span b { color: var(--text); }
+.mgr.small .mgc span.yr { box-shadow: -2px 0 0 -1px var(--line); } .mgr .hval { white-space: nowrap; }
+.mgc .cell { position: relative; height: 24px; line-height: 24px; border-radius: 3px; background: var(--surface-2); font-size: 12px; color: var(--text); }
+.mgc .cell i { position: absolute; inset: 0; border-radius: 3px; background: var(--s1); } .mgc .cell b { position: relative; font-weight: 400; }
+.mgc .cell.mark { outline: 2px solid var(--text); outline-offset: -2px; }
+.mgc .cell b.few { color: var(--text-2); } .card .mgr { grid-template-columns: 180px 1fr 130px; }
+.mx { margin: 6px 0; } .mxr { display: grid; grid-template-columns: 220px 1fr 130px; gap: 12px; align-items: center; padding: 2px 0; }
+.mxc { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; } .mxc a, .mxc i { display: block; height: 18px; border-radius: 3px; background: var(--surface-2); }
+.mxc i.h { height: 4px; background: none; } .mxc a.on { background: var(--s1); } .mxc a:hover { outline: 2px solid var(--text); outline-offset: 1px; }
+.mxc.axis { display: flex; justify-content: space-between; color: var(--text-2); }
+.gloss { margin: 0 0 10px 262px; font-size: 13.5px; max-width: 70ch; } .mxc a.on { opacity: .4; } .mxc a.on.taught { opacity: 1; }
+h3.letter { font-size: 15px; color: var(--text-2); margin: 20px 0 8px; border-bottom: 1px solid var(--line); }
+input.search { font: inherit; width: 320px; max-width: 100%; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); }
+[hidden] { display: none !important; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+tr.hl td { background: var(--surface-2); } tr.hl td:first-child { padding-left: 8px; } tr.hl td:last-child { padding-right: 8px; }
+.filter { margin: 0 0 12px; } .filter button { font: inherit; font-size: 13px; background: none; color: var(--text-2); border: 1px solid var(--line); border-radius: 12px; padding: 2px 10px; margin: 0 6px 4px 0; cursor: pointer; }
+.filter button.on { color: var(--text); border-color: var(--text); font-weight: 600; }
+.mapbox { position: relative; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; } .mapbox svg { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; user-select: none; }
+.mapbox svg.drag { cursor: grabbing; } .mapbox circle { stroke: var(--surface); stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer; } .mapbox circle:hover { stroke: var(--text); stroke-width: 2; }
+.mapbox .labs text { font-size: 12px; fill: var(--text); pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.maplegend i { border-radius: 50% !important; } .maptip { position: absolute; z-index: 2; max-width: 320px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,.18); font-size: 13px; pointer-events: none; }
+.maptip b, .maptip span { display: block; } .maptip span { color: var(--text-2); font-size: 12px; } .maptip p { margin: 4px 0 0; }
+.mapzoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 4px; } .mapzoom button { width: 28px; height: 28px; font: inherit; line-height: 1; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+input.mapsearch { font: inherit; width: 320px; max-width: 100%; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); }
+.plot { width: 100%; height: auto; margin: 4px 0; } .plot .grid { stroke: var(--line); } .plot .axis { stroke: var(--text-2); stroke-width: 1; }
+.plot .tick { fill: var(--text-2); font-size: 13px; } .plot .lab { fill: var(--text); font-size: 13px; } .plot circle { stroke: var(--surface); stroke-width: 2; }
+.plot a:hover circle { stroke: var(--text); } .plot a:hover { text-decoration: none; }
+.dot.hollow { background: none; border: 1.5px solid var(--text-2); box-sizing: border-box; }
+.fc > li { padding: 10px 0; } .fc .what { font-size: 15px; } .fc .ev { margin: 5px 0 0; padding: 6px 10px; background: var(--surface-2); border-radius: 6px; font-size: 13.5px; max-width: 90ch; }
+.fc .vd { font-weight: 600; color: var(--text); } .fc .q { margin-top: 4px; font-style: italic; } .grp h3 { margin: 22px 0 0; font-size: 15px; }
+.frow { display: grid; grid-template-columns: 130px 1fr 330px; gap: 12px; align-items: center; padding: 4px 0; font-size: 13.5px; } .frow .bar.mood { margin: 0; }
+@media (max-width: 700px) { .frow { grid-template-columns: 90px 1fr; } .frow .hval { grid-column: 1 / -1; } }
+.top { position: relative; } .top a.info { position: absolute; right: 0; top: calc(50% - 5px); transform: translateY(-50%); margin: 0; padding: 4px; border: 0; color: var(--text-2); line-height: 0; } .top a.info:hover { color: var(--text); }
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 12px 0 4px; font-size: 12px; }
+.cookies { background: var(--surface); border-top: 1px solid var(--line); padding: 14px 20px 12px; font-size: 14px; } .cookies .in2 { max-width: 860px; margin: 0 auto; }
+.cookies h2 { font-size: 16px; margin: 0 0 10px; text-align: center; } .cookies p { margin: 7px 0; } .cookies .choice { display: none; flex-wrap: wrap; justify-content: center; gap: 12px 40px; margin: 16px 0 6px; }
+.cookies.slide { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; max-height: 80vh; overflow: auto; box-sizing: border-box; box-shadow: 0 -6px 24px rgba(0,0,0,.14); transform: translateY(105%); visibility: hidden; transition: transform .35s ease-out, visibility 0s .35s; }
+.cookies.slide.in { transform: none; visibility: visible; transition: transform .35s ease-out; } .cookies.slide .choice { display: flex; }
+.cookies button { font: inherit; font-size: 13.5px; font-weight: 600; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--text); background: var(--text); color: var(--surface); cursor: pointer; } .cookies button + button { background: none; color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .cookies.slide, .cookies.slide.in { transition: none; } } footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 12px 0 4px; font-size: 12px; }
+.todo li { margin: 4px 0; } .todo { color: var(--text-2); font-size: 13.5px; }
+.moodcell { min-width: 140px; } .moodcell .bar.mood { margin: 6px 0 0; height: 8px; } .moodcell .bar.mood span { height: 8px; border-radius: 4px; } .st span { margin-right: 12px; white-space: nowrap; }
+.tile { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; } .tile b { display: block; font-size: 20px; }
+</style></head><body><main><div class="top"><a href="../index.html">La Chaîne</a><a href="../equipe.html">L’équipe</a><a href="../entites.html" class="on" aria-current="true">Entités</a><a href="../concepts.html">Concepts</a><a href="../pronostics.html">Pronostics</a><a href="../references.html">Œuvres et références</a><a href="../donnees.html">Données</a><a class="info" href="#apropos" title="À propos de ce site : afficher ou masquer" aria-label="À propos de ce site"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="6.2" r="1.1" fill="currentColor"/><rect x="9.1" y="8.6" width="1.8" height="6" rx=".9" fill="currentColor"/></svg></a></div><h1>Patrick Martin</h1><p class="meta">person · other · dans 4 vidéo(s) · nommé 119 fois · entendu 1 min 30</p><div class="card"><p class="small" style="margin:0 0 4px">Ce qu’en dit l’équipe, sur 18 affirmation(s) des animateurs</p><div class="bar mood" role="img" aria-label="Position de l’équipe"><span style="flex:18;background:var(--neg)" title="18 rejet, 100%"></span></div><div class="who"><span>100% rejet</span></div><p class="small" style="margin:14px 0 4px">Vidéo par vidéo, de la plus ancienne à la plus récente : la position dominante de l’équipe</p><div class="units"><a class="u on" href="../video/20250917_YcsA0DOXtQw.html" style="background:var(--neg)" title="2025-09-17 · Le MEDEF PLEURE... et veut FAIRE GRÈVE 😂 (c’est pas une blague) · 8 affirmation(s), plutôt contre"></a><a class="u on" href="../video/20250923_OOcX-XbD57k.html" style="background:var(--neg)" title="2025-09-23 · TAXE ZUCMAN : 2% C’EST DÉJÀ TROP POUR BERNARD ARNAULT · 1 affirmation(s), plutôt contre"></a><a class="u" href="../video/20250925_cGPXQkDfxkc.html" style="border-color:var(--text-2)" title="2025-09-25 · MARION MARÉCHAL FURIEUSE : ELLE VEUT TERRASSER LA GAUCHE · 0 affirmation(s), aucune affirmation de l’équipe"></a><a class="u on" href="../video/20260929_PHZWDgcPnEY.html" style="background:var(--neg)" title="2026-09-29 · LE MEDEF VEUT VOUS TU€R (c&#x27;est pas une blague) · 9 affirmation(s), plutôt contre"></a></div><p class="small" style="margin:14px 0 4px">Concepts associés</p><div class="chips" style="margin:0"><a class="chip" href="../concept/societe-sans-classes.html">Société sans classes ×2</a><a class="chip" href="../concept/fetichisme-de-la-marchandise.html">Fétichisme de la marchandise ×2</a></div></div><nav><a href="#tab-videos">Dans les vidéos (4)</a><a href="#tab-about">Ce qui est dit à son sujet (19)</a><a href="#tab-by">Ce qu’il ou elle dit (5)</a></nav><section class="tab" data-tab="tab-videos"><h2 id="tab-videos">Dans les vidéos (4)</h2><p class="intro">Les vidéos où cette entité compte dans la discussion, de la plus récente à la plus ancienne, avec le rôle que la vidéo lui donne. « Entendu » indique si on l’y entend : host, guest ou clip.</p><table><tr><th class="num">Date</th><th>Vidéo</th><th>Rôle dans cette vidéo</th><th>Entendu</th></tr><tr><td class="num">2026-09-29</td><td><a href="../video/20260929_PHZWDgcPnEY.html">LE MEDEF VEUT VOUS TU€R (c&#x27;est pas une blague)</a></td><td>Chef d&#x27;entreprise et président du Medef, interviewé dans l&#x27;extrait.</td><td>clip</td></tr><tr><td class="num">2025-09-25</td><td><a href="../video/20250925_cGPXQkDfxkc.html">MARION MARÉCHAL FURIEUSE : ELLE VEUT TERRASSER LA GAUCHE</a></td><td>Président du Medef.</td><td></td></tr><tr><td class="num">2025-09-23</td><td><a href="../video/20250923_OOcX-XbD57k.html">TAXE ZUCMAN : 2% C’EST DÉJÀ TROP POUR BERNARD ARNAULT</a></td><td>Président du Medef, opposé à la taxe selon l’article lu.</td><td></td></tr><tr><td class="num">2025-09-17</td><td><a href="../video/20250917_YcsA0DOXtQw.html">Le MEDEF PLEURE... et veut FAIRE GRÈVE 😂 (c’est pas une blague)</a></td><td>Chef d&#x27;entreprise et président du Medef, dont les animateurs lisent une interview.</td><td></td></tr></table></section><section class="tab" data-tab="tab-about"><h2 id="tab-about">Ce qui est dit à son sujet (19)</h2><p class="intro">Les affirmations qui portent sur cette entité, toutes vidéos confondues, les plus récentes d’abord. La position indiquée (support, oppose, neutral, ambivalent) est celle de l’auteur de l’affirmation envers cette entité, telle que le modèle l’a relevée. Le titre de la vidéo mène à l’affirmation dans sa page, l’horodatage à YouTube.</p><p class="small">Par les animateurs : <span class="st"><span>oppose 18</span></span></p><p class="filter" data-for="about-list"><button type="button" data-f="" class="on">Tout</button><button type="button" data-f="support">Soutien</button><button type="button" data-f="criticism">Critique d’allié</button><button type="button" data-f="oppose">Rejet</button><button type="button" data-f="neutral">Neutre</button><button type="button" data-f="ambivalent">Partagé</button></p><div id="about-list"><ul class="claims"><li data-k="oppose"><a class="t" href="https://www.youtube.com/watch?v=PHZWDgcPnEY&t=2493s" target="_blank" rel="noopener">2026-09-29 0:41:33</a><a class="sp" href="../entite/zoe.html">Zoé</a>L&#x27;exploitation du travail, la valorisation du sacrifice professionnel et la division genrée des tâches peuvent détruire la vie des familles populaires rurales.<div class="small">hosts · oppose · serious · <a href="../video/20260929_PHZWDgcPnEY.html#k28">LE MEDEF VEUT VOUS TU€R (c&#x27;est pas une blague)</a></div></li><li data-k="oppose"><a class="t" href="https://www.youtube.com/watch?v=PHZWDgcPnEY&t=2307s" target="_blank" rel="noopener">2026-09-29 0:38:27</a><a class="sp" href="../entite/chris.html">Chris</a>La prétention de Patrick Martin à ne pas faire de politique illustre une séparation trompeuse entre économie et politique.<div class="small">hosts · oppose · serious · <a href="../video/20260929_PHZWDgcPnEY.html#k25">LE MEDEF VEUT VOUS TU€R (c&#x27;est pas une blague)</a></div><div class="chips" style="margin-top:4px"><a class="chip" href="../concept/fetichisme-de-la-marchandise.html">Fétichisme de la marchandise · oppose</a></div></li><li data-k="neutral"><a class="t" href="https://www.youtube.com/watch?v=PHZWDgcPnEY&t=2303s" target="_blank" rel="noopener">2026-09-29 0:38:23</a><a class="sp" href="../entite/patrick-martin.html">Patrick Martin</a>Patrick Martin ne fait pas de politique.<div class="small">clip · neutral · serious · <a href="../video/20260929_PHZWDgcPnEY.html#k24">LE MEDEF VEUT VOUS TU€R (c&#x27;est pas une blague)</a></div></li><li data-k="oppose"><a class="t" href="https://www.youtube.com/watch?v=PHZWDgcPnEY&t=2251s" target="_blank" rel="noopener">2026-09-29 0:37:31</a><a class="sp" href="../entite/chris.html">Chris</a>Le journaliste qui interroge Patrick Martin se comporte en courtisan en ne questionnant pas les maladies causées par les conditions de travail.<div class="small">hosts · oppose · mocking · <a href="../video/20260929_PHZWDgcPnEY.html#k23">LE MEDEF VEUT VOUS TU€R (c&#x27;est pas une blague)</a></div><div class="chips" style="margin-top:4px"><a class="chip" href="../entite/france-televisions.html">France Télévisions · oppose</a></div></li><li data-k="oppose"><a class="t" href="https://www.youtube.com/watch?v=PHZWDgcPnEY&t=1869s" target="_blank" rel="noopener">2026-09-29 0:31:09</a><a class="sp" href="../entite/chris.html">Chris</a>Même un salarié qui simulerait une maladie pour échapper à son travail manifesterait une souffrance dont l&#x27;organisation du travail est responsable.<div class="small">hosts · oppose · serious · <a href="../video/20260929_PHZWDgcPnEY.html#k20">LE MEDEF VEUT VOUS TU€R (c&#x27;est pas une blague)</a></div></li><li data-k="oppose"><a class="t" href="https://www.youtube.com/watch?v=PHZWDgcPnEY&t=1174s" target="_blank" rel="noopener">2026-09-29 0:19:34</a><a class="sp" href="../entite/zoe.html">Zoé</a>La proposition de Patrick Martin sur les arrêts maladie est une attaque patronale violente qui met des vies en danger.<div class="small">hosts · oppose · serious · <a href="../video/20260929_PHZWDgcPnEY.html#k14">LE MEDEF VEUT VOUS TU€R (c&#x27;est pas une blague)</a></div><div class="chips" style="margin-top:4px"><a class="chip" href="../concept/jour-de-carence.html">Jour de carence · oppose</a></div></li><li data-k="oppose"><a class="t" href="https://www.youtube.com/watch?v=PHZWDgcPnEY&t=469s" target="_blank" rel="noopener">2026-09-29 0:07:49</a><a class="sp" href="../entite/zoe.html">Zoé</a>Patrick Martin défend les baisses de cotisations et d&#x27;impôts et combat les principales mesures sociales du Nouveau Front populaire.<div class="small">hosts · oppose · mocking · <a href="../video/20260929_PHZWDgcPnEY.html#k6">LE MEDEF VEUT VOUS TU€R (c&#x27;est pas une blague)</a></div><div class="chips" style="margin-top:4px"><a class="chip" href="../entite/nouveau-front-populaire.html">Nouveau Front populaire · support</a></div></li><li data-k="oppose"><a class="t" href="https://www.youtube.com/watch?v=PHZWDgcPnEY&t=204s" target="_blank" rel="noopener">2026-09-29 0:03:24</a><a class="sp" href="../entite/zoe.html">Zoé</a>La réussite de Patrick Martin s&#x27;inscrit dans la continuité d&#x27;une fortune et d&#x27;une entreprise familiales plutôt que dans un parcours d&#x27;entrepreneur parti de rien.<div class="small">hosts · oppose · mocking · <a href="../video/20260929_PHZWDgcPnEY.html#k3">LE MEDEF VEUT VOUS TU€R (c&#x27;est pas une blague)</a></div><div class="chips" style="margin-top:4px"><a class="chip" href="../entite/martin-belaysoud.html">Martin Belaysoud · neutral</a></div></li><li data-k="oppose"><a class="t" href="https://www.youtube.com/watch?v=PHZWDgcPnEY&t=124s" target="_blank" rel="noopener">2026-09-29 0:02:04</a><a class="sp" href="../entite/chris.html">Chris</a>Un candidat de gauche disposant d&#x27;un programme solide aurait intérêt à débattre avec Patrick Martin pour montrer le ridicule de l&#x27;idéologie patronale.<div class="small">hosts · oppose · serious · <a href="../video/20260929_PHZWDgcPnEY.html#k2">LE MEDEF VEUT VOUS TU€R (c&#x27;est pas une blague)</a></div></li><li data-k="oppose"><a class="t" href="https://www.youtube.com/watch?v=PHZWDgcPnEY&t=64s" target="_blank" rel="noopener">2026-09-29 0:01:04</a><a class="sp" href="../entite/chris.html">Chris</a>Patrick Martin est un dirigeant intellectuellement médiocre choisi par un patronat qui n&#x27;essaie plus de convaincre mais répète sa haine de classe.<div class="small">hosts · oppose · mocking · <a href="../video/20260929_PHZWDgcPnEY.html#k1">LE MEDEF VEUT VOUS TU€R (c&#x27;est pas une blague)</a></div><div class="chips" style="margin-top:4px"><a class="chip" href="../entite/medef.html">Medef · oppose</a></div></li><li data-k="oppose"><a class="t" href="https://www.youtube.com/watch?v=OOcX-XbD57k&t=1974s" target="_blank" rel="noopener">2025-09-23 0:32:54</a><a class="sp" href="../entite/padu.html">Padu</a>La compétitivité internationale ne justifie pas de donner tous les gages aux ultra-riches, comme le montrerait l’exemple chinois.<div class="small">hosts · oppose · serious · <a href="../video/20250923_OOcX-XbD57k.html#k33">TAXE ZUCMAN : 2% C’EST DÉJÀ TROP POUR BERNARD ARNAULT</a></div><div class="chips" style="margin-top:4px"><a class="chip" href="../entite/chine.html">Chine · support</a><a class="chip" href="../entite/parti-communiste-chinois.html">Parti communiste chinois · support</a></div></li><li data-k="oppose"><a class="t" href="https://www.youtube.com/watch?v=YcsA0DOXtQw&t=2307s" target="_blank" rel="noopener">2025-09-17 0:38:27</a><a class="sp" href="../entite/zoe.html">Zoé</a>Les travailleurs doivent imposer politiquement un rapport de force à Patrick Martin plutôt que négocier avec lui.<div class="small">hosts · oppose · serious · <a href="../video/20250917_YcsA0DOXtQw.html#k28">Le MEDEF PLEURE... et veut FAIRE GRÈVE 😂 (c’est pas une blague)</a></div></li><li data-k="oppose"><a class="t" href="https://www.youtube.com/watch?v=YcsA0DOXtQw&t=2221s" target="_blank" rel="noopener">2025-09-17 0:37:01</a><a class="sp" href="../entite/zoe.html">Zoé</a>Patrick Martin défend une vision ultralibérale dans laquelle les responsables politiques ne devraient pas intervenir dans l&#x27;économie.<div class="small">hosts · oppose · serious · <a href="../video/20250917_YcsA0DOXtQw.html#k27">Le MEDEF PLEURE... et veut FAIRE GRÈVE 😂 (c’est pas une blague)</a></div><div class="chips" style="margin-top:4px"><a class="chip" href="../concept/fetichisme-de-la-marchandise.html">Fétichisme de la marchandise · neutral</a></div></li><li data-k="oppose"><a class="t" href="https://www.youtube.com/watch?v=YcsA0DOXtQw&t=1556s" target="_blank" rel="noopener">2025-09-17 0:25:56</a><a class="sp" href="../entite/zoe.html">Zoé</a>Demander des économies dans la sphère publique est choquant au vu de l&#x27;état des hôpitaux et des autres services publics.<div class="small">hosts · oppose · serious · <a href="../video/20250917_YcsA0DOXtQw.html#k22">Le MEDEF PLEURE... et veut FAIRE GRÈVE 😂 (c’est pas une blague)</a></div><div class="chips" style="margin-top:4px"><a class="chip" href="../entite/service-public-hospitalier.html">Service public hospitalier · support</a></div></li><li data-k="oppose"><a class="t" href="https://www.youtube.com/watch?v=YcsA0DOXtQw&t=1224s" target="_blank" rel="noopener">2025-09-17 0:20:24</a><a class="sp" href="../entite/chris.html">Chris</a>Patrick Martin croit probablement sincèrement que les patrons sont toujours mis à contribution sous Emmanuel Macron.<div class="small">hosts · oppose · mocking · <a href="../video/20250917_YcsA0DOXtQw.html#k17">Le MEDEF PLEURE... et veut FAIRE GRÈVE 😂 (c’est pas une blague)</a></div><div class="chips" style="margin-top:4px"><a class="chip" href="../concept/fausse-conscience.html">Fausse conscience · neutral</a></div></li><li data-k="oppose"><a class="t" href="https://www.youtube.com/watch?v=YcsA0DOXtQw&t=1075s" target="_blank" rel="noopener">2025-09-17 0:17:55</a><a class="sp" href="../entite/zoe.html">Zoé</a>Il faut reprendre aux riches leurs moyens de production plutôt que simplement les taxer.<div class="small">hosts · oppose · mocking · <a href="../video/20250917_YcsA0DOXtQw.html#k14">Le MEDEF PLEURE... et veut FAIRE GRÈVE 😂 (c’est pas une blague)</a></div><div class="chips" style="margin-top:4px"><a class="chip" href="../concept/societe-sans-classes.html">Société sans classes · support</a></div></li><li data-k="oppose"><a class="t" href="https://www.youtube.com/watch?v=YcsA0DOXtQw&t=696s" target="_blank" rel="noopener">2025-09-17 0:11:36</a><a class="sp" href="../entite/zoe.html">Zoé</a>Les grandes fortunes comme celle de Patrick Martin devraient être reprises et leurs détenteurs participer aux travaux collectifs pénibles.<div class="small">hosts · oppose · mocking · <a href="../video/20250917_YcsA0DOXtQw.html#k9">Le MEDEF PLEURE... et veut FAIRE GRÈVE 😂 (c’est pas une blague)</a></div><div class="chips" style="margin-top:4px"><a class="chip" href="../concept/societe-sans-classes.html">Société sans classes · support</a></div></li><li data-k="oppose"><a class="t" href="https://www.youtube.com/watch?v=YcsA0DOXtQw&t=420s" target="_blank" rel="noopener">2025-09-17 0:07:00</a><a class="sp" href="../entite/zoe.html">Zoé</a>Patrick Martin dépend du travail des autres tout en profitant de leur exploitation.<div class="small">hosts · oppose · mocking · <a href="../video/20250917_YcsA0DOXtQw.html#k5">Le MEDEF PLEURE... et veut FAIRE GRÈVE 😂 (c’est pas une blague)</a></div></li><li data-k="oppose"><a class="t" href="https://www.youtube.com/watch?v=YcsA0DOXtQw&t=201s" target="_blank" rel="noopener">2025-09-17 0:03:21</a><a class="sp" href="../entite/zoe.html">Zoé</a>Le parcours de Patrick Martin dans des établissements d&#x27;élite, dont Assas, le situe clairement dans le camp adverse.<div class="small">hosts · oppose · mocking · <a href="../video/20250917_YcsA0DOXtQw.html#k2">Le MEDEF PLEURE... et veut FAIRE GRÈVE 😂 (c’est pas une blague)</a></div><div class="chips" style="margin-top:4px"><a class="chip" href="../entite/universite-paris-pantheon-assas.html">Université Paris-Panthéon-Assas · oppose</a></div></li></ul></div></section><section class="tab" data-tab="tab-by"><h2 id="tab-by">Ce qu’il ou elle dit (5)</h2><p class="intro">Les affirmations faites par cette personne dans les vidéos où on l’entend, avec ce sur quoi elles portent et sa position envers chaque cible.</p><ul class="claims"><li data-k=""><a class="t" href="https://www.youtube.com/watch?v=PHZWDgcPnEY&t=2303s" target="_blank" rel="noopener">2026-09-29 0:38:23</a><a class="sp" href="../entite/patrick-martin.html">Patrick Martin</a>Patrick Martin ne fait pas de politique.<div class="small">clip · serious · <a href="../video/20260929_PHZWDgcPnEY.html#k24">LE MEDEF VEUT VOUS TU€R (c&#x27;est pas une blague)</a></div></li><li data-k=""><a class="t" href="https://www.youtube.com/watch?v=PHZWDgcPnEY&t=1814s" target="_blank" rel="noopener">2026-09-29 0:30:14</a><a class="sp" href="../entite/patrick-martin.html">Patrick Martin</a>Des jours de carence totalement non remboursés peuvent avoir un effet sur les comportements face aux arrêts maladie.<div class="small">clip · serious · <a href="../video/20260929_PHZWDgcPnEY.html#k19">LE MEDEF VEUT VOUS TU€R (c&#x27;est pas une blague)</a></div><div class="chips" style="margin-top:4px"><a class="chip" href="../concept/jour-de-carence.html">Jour de carence · support</a></div></li><li data-k=""><a class="t" href="https://www.youtube.com/watch?v=PHZWDgcPnEY&t=1158s" target="_blank" rel="noopener">2026-09-29 0:19:18</a><a class="sp" href="../entite/patrick-martin.html">Patrick Martin</a>Certains jours de carence devraient ne pas être indemnisés, ni par le régime de base ni par les complémentaires.<div class="small">clip · serious · <a href="../video/20260929_PHZWDgcPnEY.html#k13">LE MEDEF VEUT VOUS TU€R (c&#x27;est pas une blague)</a></div><div class="chips" style="margin-top:4px"><a class="chip" href="../concept/jour-de-carence.html">Jour de carence · support</a></div></li><li data-k=""><a class="t" href="https://www.youtube.com/watch?v=PHZWDgcPnEY&t=1126s" target="_blank" rel="noopener">2026-09-29 0:18:46</a><a class="sp" href="../entite/patrick-martin.html">Patrick Martin</a>Les économies sur les arrêts maladie ne doivent pas simplement transférer aux entreprises et aux complémentaires ce que l&#x27;assurance maladie ne paierait plus.<div class="small">clip · serious · <a href="../video/20260929_PHZWDgcPnEY.html#k12">LE MEDEF VEUT VOUS TU€R (c&#x27;est pas une blague)</a></div><div class="chips" style="margin-top:4px"><a class="chip" href="../concept/jour-de-carence.html">Jour de carence · support</a></div></li><li data-k=""><a class="t" href="https://www.youtube.com/watch?v=PHZWDgcPnEY&t=1044s" target="_blank" rel="noopener">2026-09-29 0:17:24</a><a class="sp" href="../entite/patrick-martin.html">Patrick Martin</a>Il faut faire des économies sur les arrêts de travail, dont les arrêts courts augmentent parfois de façon suspecte.<div class="small">clip · serious · <a href="../video/20260929_PHZWDgcPnEY.html#k10">LE MEDEF VEUT VOUS TU€R (c&#x27;est pas une blague)</a></div><div class="chips" style="margin-top:4px"><a class="chip" href="../concept/jour-de-carence.html">Jour de carence · support</a></div></li></ul></section><script>
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.tab'));
+  var links = [].slice.call(document.querySelectorAll('nav a'));
+  if (!tabs.length) return;
+  document.documentElement.classList.add('js');
+  function show() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id ? document.getElementById(id) : null;
+    var tab = el ? el.closest('.tab') : null;
+    var name = tab ? tab.dataset.tab : tabs[0].dataset.tab;
+    tabs.forEach(function (t) { t.classList.toggle('on', t.dataset.tab === name); });
+    links.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + name;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    if (el && el.tagName !== 'H2') el.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', show);
+  show();
+})();
+// Search box: <input class="search" data-for="ID">; hides the [data-name] items of #ID whose name does not contain the text.
+// A <p class="filter" data-pick="ID"> beside it narrows the same items to those whose data-src is the button's data-f.
+[].forEach.call(document.querySelectorAll('input.search'), function (box) {
+  var scope = document.getElementById(box.dataset.for);
+  if (!scope) return;
+  var bar = document.querySelector('.filter[data-pick="' + box.dataset.for + '"]');
+  var pick = '';
+  var plain = function (s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  var apply = function () {
+    var q = plain(box.value.trim()), shown = false, heads = [];
+    [].forEach.call(scope.children, function (el) {
+      if (el.dataset.name === undefined) { heads.push([el, false]); return; }
+      el.hidden = (q !== '' && plain(el.dataset.name).indexOf(q) < 0) || (pick !== '' && el.dataset.src !== pick);
+      if (!el.hidden && heads.length) heads[heads.length - 1][1] = true;
+    });
+    heads.forEach(function (h) { h[0].hidden = !h[1]; });  // a letter with no entry left
+  };
+  box.addEventListener('input', apply);
+  if (bar) bar.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b) return;
+    [].forEach.call(bar.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); });
+    pick = b.dataset.f;
+    apply();
+  });
+});
+// Filter buttons: <p class="filter" data-for="ID"> with <button data-f="value">; hides the [data-k] items of #ID that differ.
+// Several bars can filter the same list: a bar with data-key="who" compares data-who instead of data-k. A .grp left empty is hidden.
+(function () {
+  var bars = [].slice.call(document.querySelectorAll('.filter[data-for]'));
+  bars.forEach(function (bar) {
+    var scope = document.getElementById(bar.dataset.for);
+    if (!scope) return;
+    bar.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button');
+      if (!b) return;
+      [].forEach.call(bar.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); });
+      var mine = bars.filter(function (x) { return x.dataset.for === bar.dataset.for; });
+      [].forEach.call(scope.querySelectorAll('[data-k]'), function (el) {
+        el.hidden = mine.some(function (x) {
+          var on = x.querySelector('button.on'), v = on ? on.dataset.f : '';
+          return v !== '' && el.dataset[x.dataset.key || 'k'] !== v;
+        });
+      });
+      [].forEach.call(scope.querySelectorAll('.grp'), function (g) { g.hidden = !g.querySelector('[data-k]:not([hidden])'); });
+    });
+  });
+})();
+</script><footer class="small">Site indépendant, sans aucun lien avec PaduTeam ni ses animateurs. Contenu produit automatiquement, il peut contenir des erreurs.</footer></main><div class="cookies" id="apropos" role="region" aria-label="À propos de ce site"><div class="in2"><h2>Ce site n’utilise pas de cookies.</h2><!-- Texte « Pourquoi ce site », affiché en haut de la page La Chaîne. À modifier librement : HTML simple (p, a, em, ul). -->
+<p>J’ai découvert PaduTeam en cours de route, et j’ai eu du mal à suivre : la chaîne a ses mots, ses blagues récurrentes, ses
+références théoriques et renvoie souvent à des vidéos plus anciennes, sur plus de mille vidéos. Certaines prennent le temps
+d’expliquer une notion en profondeur, et ce sont celles que j’ai le plus appréciées.</p>
+<p>Je dois aussi dire que le ton me fatigue parfois : une certaine condescendance, des critiques qui tiennent plus du réflexe que de
+l’argument, et la moquerie comme registre par défaut. Les passages de fond se retrouvent noyés dans le reste, et j’avais envie de
+pouvoir distinguer ce qui est argumenté de ce qui est seulement raillé.</p>
+<p>Ce site est ma tentative de m’y retrouver : repérer de qui et de quoi la chaîne parle, ce qu’elle en dit, quels concepts elle
+utilise et où elle les explique, ce qu’elle annonce et ce qu’il en advient. C’est un projet personnel, fait sur mon temps libre,
+pour comprendre et non pour juger.</p>
+<p class="small">Ce site n’est ni réalisé, ni validé, ni soutenu par PaduTeam, et n’a aucun lien avec la chaîne ou ses animateurs. Tout ce qu’il affiche (résumés, affirmations, positions, définitions, verdicts) est produit automatiquement par un modèle de langage à partir des transcriptions des vidéos publiques, sans relecture systématique : chaque élément renvoie au moment de la vidéo d’où il vient, pour pouvoir le vérifier. En cas de doute, la vidéo fait foi. Page générée le 17 déc. 2026.</p><p class="choice"><button type="button">Accepter l’anarchisme collectiviste</button><button type="button">Refuser le capitalisme</button></p></div></div><script>
+(function () {
+  var bar = document.getElementById('apropos'), icon = document.querySelector('.top a.info');
+  if (!bar) return;
+  var seen = false;
+  try { seen = localStorage.getItem('apropos-vu') === '1'; } catch (e) {}
+  // Opened from the disk (file://), a browser may give every page its own storage: the choice then follows the links instead.
+  var local = location.protocol === 'file:';
+  if (local && /[?&]vu\b/.test(location.search)) seen = true;
+  function carry() {
+    if (!local) return;
+    [].forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      var h = a.getAttribute('href');
+      if (/^[a-z]+:/i.test(h) || h.charAt(0) === '#' || h.indexOf('?') >= 0 || !/\.html(#|$)/.test(h)) return;
+      a.setAttribute('href', h.replace(/\.html/, '.html?vu'));
+    });
+  }
+  if (seen) carry();
+  bar.classList.add('slide');
+  function set(open) {
+    bar.classList.toggle('in', open);
+    bar.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (icon) icon.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open) { try { localStorage.setItem('apropos-vu', '1'); } catch (e) {} carry(); }
+  }
+  bar.addEventListener('click', function (ev) { if (ev.target.closest('button')) set(false); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') set(false); });
+  if (icon) icon.addEventListener('click', function (ev) { ev.preventDefault(); set(!bar.classList.contains('in')); });
+  if (!seen) requestAnimationFrame(function () { requestAnimationFrame(function () { set(true); }); });
+})();
+</script></body></html>
