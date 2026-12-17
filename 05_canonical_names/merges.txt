@@ -1,0 +1,20 @@
+# Names to treat as one thing, for 05_canonical_names/canon.py.
+# One line per thing:   Name to keep = other name | other name
+# Names are compared without case, accents or punctuation. Text after # is ignored.
+
+Élection présidentielle française de 2027 = Présidentielle de 2027 | Élection présidentielle de 2027
+Élection présidentielle française de 2017 = Élection présidentielle de 2017
+Poll Buster = Pol Buster | PolBuster | Pollbuster | Pôle Buster
+Positions Revue = Position revue | Position
+À l’assaut du ciel, Cuba ou la solidarité anti-impérialiste = À l'assaut du ciel
+Noisette = Noisettes | Le casse-noisette et les noisettes | Théorie des noisettes | Théorie de la noisette | Stratégie du casse-noisette | Stratégie des noisettes | Philosophie de la noisette
+La prophétie = La prophétie du graphique | La prophétie et le Saint Graphique | Le graphique et ses prophéties
+Sciences Po Paris = Science Po Paris
+Organisation Solidarité Trans = Organisation solidarités trans
+Mos Majorum = Moss Majorum
+Fracas = Fraca
+Libres d’obéir = Libre d’obéir
+2002 à l’envers = 2002 inversé
+Le Graphique ou Saint Graphique = Le graphique | Le Saint Graphique | Le graphique ou la matrice de classes
+
+Monsieur Sam = Mr Sam

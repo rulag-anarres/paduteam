@@ -1,0 +1,458 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary",
+    "speakers",
+    "segments",
+    "entities",
+    "events",
+    "concepts",
+    "claims",
+    "references",
+    "forecasts"
+  ],
+  "properties": {
+    "summary": {
+      "type": "string"
+    },
+    "speakers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "speaker",
+          "name",
+          "presence",
+          "category",
+          "entity"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "speaker": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "presence": {
+            "type": "string",
+            "enum": [
+              "host",
+              "guest",
+              "clip",
+              "unknown"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "channel_team",
+              "politician",
+              "journalist_media",
+              "influencer_creator",
+              "activist_union",
+              "expert_academic",
+              "other",
+              "unknown"
+            ]
+          },
+          "entity": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "start",
+          "end",
+          "function",
+          "title",
+          "summary"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "function": {
+            "type": "string",
+            "enum": [
+              "opening",
+              "promo",
+              "community",
+              "commentary",
+              "development",
+              "digression",
+              "closing"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "type",
+          "category",
+          "aliases_in_transcript",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "person",
+              "party",
+              "organisation",
+              "media",
+              "place",
+              "work",
+              "other"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "channel_team",
+              "politician",
+              "journalist_media",
+              "influencer_creator",
+              "activist_union",
+              "expert_academic",
+              "other",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "aliases_in_transcript": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "role": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "date",
+          "description",
+          "start"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "definition",
+          "definition_source",
+          "explanation",
+          "usage",
+          "start",
+          "end"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "definition": {
+            "type": "string"
+          },
+          "definition_source": {
+            "type": "string",
+            "enum": [
+              "video",
+              "general_knowledge",
+              "none"
+            ]
+          },
+          "explanation": {
+            "type": "string",
+            "enum": [
+              "none",
+              "brief",
+              "developed",
+              "extended"
+            ]
+          },
+          "usage": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "start",
+          "speaker_kind",
+          "speaker",
+          "speaker_id",
+          "about",
+          "tone",
+          "justification",
+          "claim",
+          "argument",
+          "quote"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "speaker_kind": {
+            "type": "string",
+            "enum": [
+              "hosts",
+              "guest",
+              "clip",
+              "quoted",
+              "unclear"
+            ]
+          },
+          "speaker": {
+            "type": "string"
+          },
+          "speaker_id": {
+            "type": "string"
+          },
+          "about": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "side",
+                "stance"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "same",
+                    "opposed",
+                    "none"
+                  ]
+                },
+                "stance": {
+                  "type": "string",
+                  "enum": [
+                    "support",
+                    "oppose",
+                    "neutral",
+                    "ambivalent"
+                  ]
+                }
+              }
+            }
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "serious",
+              "mocking"
+            ]
+          },
+          "justification": {
+            "type": "string",
+            "enum": [
+              "none",
+              "light",
+              "developed"
+            ]
+          },
+          "claim": {
+            "type": "string"
+          },
+          "argument": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "start",
+          "kind",
+          "target",
+          "note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "own_video",
+              "book",
+              "article",
+              "media",
+              "other"
+            ]
+          },
+          "target": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "forecasts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "start",
+          "speaker",
+          "speaker_id",
+          "about",
+          "forecast",
+          "quote",
+          "horizon",
+          "due",
+          "commitment"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "speaker": {
+            "type": "string"
+          },
+          "speaker_id": {
+            "type": "string"
+          },
+          "about": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "forecast": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "horizon": {
+            "type": "string"
+          },
+          "due": {
+            "type": "string"
+          },
+          "commitment": {
+            "type": "string",
+            "enum": [
+              "firm",
+              "hedged",
+              "conditional",
+              "ironic"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

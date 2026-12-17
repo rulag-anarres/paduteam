@@ -1,0 +1,29 @@
+# secrets and settings of one machine: never publish
+.llm-token
+.local.env
+.env
+*.token
+*-token
+*cookies*.txt
+
+# names the site must never show (05_canonical_names/hidden.py)
+.hidden-names.txt
+
+# everything downloaded or computed: audio, captions, voice prints, logs, model outputs, built sites.
+# The site to publish is built outside of it:  07_browsing_tool/build.py --out docs RUN
+data/
+
+# the built site: published on the branch gh-pages by 07_browsing_tool/publish.sh, not kept in the history of main
+docs/
+
+# personal notes and work log: models used, costs, history of the runs
+Notes.md
+TODO.md
+
+# environment and leftovers
+.direnv/
+__pycache__/
+*.pyc
+*.tmp
+*.swp
+.DS_Store
